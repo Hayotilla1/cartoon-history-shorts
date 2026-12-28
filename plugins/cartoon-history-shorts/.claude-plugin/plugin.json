@@ -1,0 +1,17 @@
+{
+ "name": "cartoon-history-shorts",
+ "version": "1.0.0",
+ "description": "Turns a true story into a finished vertical cartoon Short: script, animation, 3D props, sound and MP4, rendered on your own computer.",
+ "license": "MIT",
+ "keywords": [
+  "video",
+  "animation",
+  "shorts",
+  "youtube",
+  "cartoon",
+  "storytelling"
+ ],
+ "author": {
+  "name": "cartoon-history-shorts authors"
+ }
+}

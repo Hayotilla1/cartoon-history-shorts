@@ -1,0 +1,1 @@
+{"name":"cartoon-shorts","owner":{"name":"cartoon-history-shorts"},"metadata":{"description":"Cartoon Shorts made with Claude Code"},"plugins":[{"name":"cartoon-history-shorts","source":"./plugins/cartoon-history-shorts","description":"Script, animate, score and render cartoon history Shorts on your own computer","version":"1.0.0"}]}
