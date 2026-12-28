@@ -1,5 +1,5 @@
 # Shot and gag catalogue
-Each name in brackets is a `shot('...')` in `example/web/story.js`: copy the pattern, not the content.
+Each name in brackets is a `shot('...')` in `example/web/story.js`; those marked H are in `example-harrison/web/story.js`. Copy the pattern, not the content.
 
 **Camera**
 - Crane hook: start on the hero, fly up the giant object, drop back [0 = first shot]
@@ -27,3 +27,18 @@ Each name in brackets is a `shot('...')` in `example/web/story.js`: copy the pat
 
 **Impact**
 - 0.1 s anticipation, white flash, camera shake, ring waves, debris, then a frozen reaction face ['and it went', 'Marble']
+
+**Fast comedy (H)**
+- Room roars with laughter, HA letters fly, one man topples over ['The whole']
+- Two close-ups of mockers, one question each, 0.7 s apart ['A clock On']
+- Three disasters in four seconds, each in its own colour: tilting cabin, glowing bar, rusting gear ['Waves throw', 'Heat bends', 'Salt eats']
+- The object behaves like a person: it is seasick with its own bucket, its dials turn into red eyes ['So did', 'and it looked']
+- Seesaw comparison: strange weight against a familiar thing ['It weighed']
+- Smug quote, silent check, flat "No.", number on a map ['Relax', 'Harrison checked', 'No']
+- Anger turns away from the hero to the guilty: the camera whips to the culprits ['Not at']
+
+**Explaining (H)**
+- Years pass in one shot: hair greys, the light flickers day and night, a year counter runs ['Then he spent']
+- Dive through the dial into the turning works ['Here\'s the']
+- Two facts side by side over the globe, an arc grows between them, then one line with the result ['So if']
+- The wrong answer burns away, the right one is behind it ['The best map', 'It was']

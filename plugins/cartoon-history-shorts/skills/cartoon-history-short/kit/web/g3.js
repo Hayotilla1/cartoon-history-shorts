@@ -120,7 +120,7 @@ float ao=0.;if(z<59.){float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*
 vec3 k=c.rgb/max(c.a,.001);k*=1.-min(.72,ao*1.15);k=g(film(k*.92))*tint;k=mix(k,vec3(.13,.07,.12),e*.86);float al=max(c.a,0.);gl_FragColor=vec4(k*al,al);}`});
 const qs=new T.Scene(),qc=new T.OrthographicCamera(-1,1,1,-1,0,1);qs.add(new T.Mesh(new T.PlaneGeometry(2,2),post));
 const v=new T.Vector3();
-let lastKey='';window.G3={canvas:R.domElement,arcPt,R:RR,OX,OY,Z:(Z1+WD+Z2)/2,
+let lastKey='';window.G3={T,canvas:R.domElement,arcPt,R:RR,OX,OY,Z:(Z1+WD+Z2)/2,
  project(x,y,z){v.set(x,y,z).project(cam);const d=cam.position.distanceTo(new T.Vector3(x,y,z));return[(v.x+1)*W/2,(1-v.y)*H/2,H/(2*Math.tan(cam.fov*Math.PI/360)*d)]},
  cam({pos,look,fov=40,roll=0}){cam.position.set(...pos);cam.up.set(Math.sin(roll),Math.cos(roll),0);cam.lookAt(...look);cam.fov=fov;cam.updateProjectionMatrix();cam.updateMatrixWorld();},
  render(o){const{show='obs',pos,look,fov=40,roll=0,crumble=null,tint=[1,1,1],sunI=3.6,ambI=1.1,ink=2.6,grass=0}=o;
@@ -136,7 +136,7 @@ let lastKey='';window.G3={canvas:R.domElement,arcPt,R:RR,OX,OY,Z:(Z1+WD+Z2)/2,
 const clip=new T.Plane(new T.Vector3(0,-1,0),99);R.localClippingEnabled=true;arc.traverse(k=>{if(k.material){k.material.clippingPlanes=[clip]}});nm.clippingPlanes=[clip];
 window.G3.setCut=y=>{clip.constant=y};
 // render a prop once, trim it, add the thick ink silhouette; coordinates stay in design units
-window.G3.sprite=(name,{rot=[0,0,0],s=1,at=[0,0,0],cx=0,cy=0,view=5,ink=5,res=1.7}={})=>{const D=30,vh=view*16/9;const fov=2*Math.atan(vh/2/D)*180/Math.PI;const src=G3.render({show:name,pos:[cx,cy,D],look:[cx,cy,0],fov,rot,s,at,ink:2.2});const u=1080*Q/(view*100);
+window.G3.sprite=(name,{rot=[0,0,0],s=1,at=[0,0,0],cx=0,cy=0,view=5,ink=5,res=1.7,...more}={})=>{const D=30,vh=view*16/9;const fov=2*Math.atan(vh/2/D)*180/Math.PI;const src=G3.render({show:name,pos:[cx,cy,D],look:[cx,cy,0],fov,rot,s,at,ink:2.2,...more});const u=1080*Q/(view*100);
  const a=document.createElement('canvas');a.width=src.width;a.height=src.height;const g=a.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0,src.width,src.height);const d=g.getImageData(0,0,a.width,a.height).data;let x0=1e9,y0=1e9,x1=0,y1=0;for(let y=0;y<a.height;y+=2)for(let x=0;x<a.width;x+=2)if(d[(y*a.width+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
  const pad=Math.ceil(ink*u)+4;x0-=pad;y0-=pad;x1+=pad;y1+=pad;const w=x1-x0,h=y1-y0,m=document.createElement('canvas');m.width=w;m.height=h;const q=m.getContext('2d');if(ink){for(let i=0;i<28;i++){const t=i/28*6.2832;q.drawImage(a,-x0+Math.cos(t)*ink*u,-y0+Math.sin(t)*ink*u,a.width,a.height)}q.globalCompositeOperation='source-in';q.fillStyle=INK;q.fillRect(0,0,w,h);q.globalCompositeOperation='source-over'}q.drawImage(a,-x0,-y0,a.width,a.height);
  return{img:m,x:(x0-a.width/2)/u+cx*100,y:(y0-a.height/2)/u-cy*100,w:w/u,h:h/u}};

@@ -29,7 +29,7 @@ Claude mavzuni tekshiradi, ssenariyni ko'rsatadi, sahnalar rasmini yuboradi va o
 
 - **Ovoz:** o'zingiz yozgan fayl yoki ElevenLabs kabi xizmat. Ulanmagan bo'lsa, Claude ssenariyni nusxalash uchun tayyorlab beradi.
 - **Fonlar:** rasm yaratuvchi xizmat (masalan Canva) yoki tayyor so'rov matnlari. Fon bo'lmasa ham qoralama ishlaydi.
-- **Vaqt:** videokartasi bor laptopda render bir necha daqiqa, videokartasiz 40–60 daqiqa olishi mumkin.
+- **Vaqt:** videokartasi bor laptopda render bir necha daqiqa, videokartasiz taxminan 15–40 daqiqa (bir nechta brauzer parallel ishlaydi, 4 tasi uchun ~6 GB xotira kerak).
 
 ## Install (English)
 
@@ -42,5 +42,7 @@ Install Node.js 18+, Python 3.9+ and ffmpeg, run the two `/plugin` commands abov
 - `kit/` – dvigatel va `short.mjs` buyruqlari
 - `template/` – kichik boshlang'ich film
 - `example/` – 33 sahnali to'liq namuna: Mirzo Ulug'bek
+- `example-harrison/` – 38 sahnali tezroq namuna: Jon Garrison va dengiz soati (kemalar, dengiz, XVIII asr kiyimlari)
+- `kit/web/shelf.js` – tayyor 3D buyumlar: kema, jonli dengiz, soatlar, yer shari, oltin sandiq va boshqalar
 
 Litsenziya: MIT. three.js (MIT) va Archivo Black shrifti (OFL 1.1) o'z litsenziyasida.

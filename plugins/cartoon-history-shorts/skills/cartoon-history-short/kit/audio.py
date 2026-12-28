@@ -84,7 +84,12 @@ def fire(a,b):
     for q in np.arange(a,b,.11):S(tick(700+rng.random()*900),q+rng.random()*.09,.1*rng.random())
 def steps(a,b,n,g=.5,f=95):
     for i in range(n):S(soft(step(f+(i%2)*9),1500),a+(b-a)*i/n,g)
-def laugh_no():pass
+def rec(f,a,b,fi=.08,fo=.25,rms=.1):
+    """seconds a..b of your own recording audio/<f>.mp3; without the file a quiet noise takes its place"""
+    p=f'audio/{f}.mp3'
+    if os.path.exists(p):x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(a),'-t',str(b-a),'-i',p,'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout,'<f4').astype(float)
+    else:print('no',p,'- using noise');x=bp(noise(b-a),90,900);rms*=.5
+    return x/np.sqrt(np.mean(x**2)+1e-12)*rms*env(len(x),fi,fo)
 exec(compile(open(os.environ.get("CUES","sounds.py")).read(),"sounds.py","exec"))
 # ---- mix ----
 dec=lambda f:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout,'<f4').astype(float)
